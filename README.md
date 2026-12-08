@@ -314,11 +314,3 @@ git rev-parse HEAD
 8. **MongoDB Compass**: Saved `Appointment` document in `medislot.appointments` showing `appointmentNo`, midnight UTC `date`, `fee`, and `status`.
 
 ---
-
-## Viva Quick Reference
-
-- **Why `select: false` on `User.password`?** Prevents Mongoose from accidentally returning password hashes in `find()`/`findOne()` queries unless explicitly requested with `.select('+password')` during login.
-- **Why compute `fee` on the server?** Never trust client-supplied prices; clients can tamper with request payloads in Postman or DevTools.
-- **Why `partialFilterExpression` instead of a plain unique index?** A plain unique index on `{ doctorId, date, timeSlot }` would block rebooking even after an appointment is cancelled. Excluding `cancelled` lets cancelled slots open back up atomically.
-- **Why `React.lazy` + `Suspense` for `DoctorPanel`?** Patients never visit `/doctor`, so splitting it into a separate chunk reduces the initial JS downloaded by patients.
-- **Why `res.on('finish')` in `requestLogger`?** `next()` passes control before the route handler runs; `finish` fires only after the status code is finalized and headers/body are sent, giving accurate status and response time.
